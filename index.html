@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Theyyam Calendar - ചായിലം</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#b8470f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ചായിലം">
+<style>
+  html,body{margin:0;height:100%;background:#1a0c06;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;
+    padding-top:env(safe-area-inset-top);box-sizing:border-box}
+  #splash{position:fixed;inset:0;background:#1a0c06;display:flex;align-items:center;
+    justify-content:center;z-index:5;transition:opacity .5s}
+  #splash img{width:160px;height:160px;animation:p 1.4s ease-in-out infinite}
+  @keyframes p{50%{transform:scale(1.07)}}
+  #offline{display:none;position:fixed;inset:0;z-index:6;background:#1a0c06;color:#f5c27a;
+    flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    font-family:sans-serif;padding:24px}
+  #offline button{margin-top:16px;padding:10px 22px;border:0;border-radius:8px;
+    background:#b8470f;color:#fff;font-size:16px}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icons/icon-512.png" alt=""></div>
+<div id="offline">
+  <img src="icons/icon-192.png" width="110" alt="">
+  <h2>ഇന്റർനെറ്റ് ഇല്ല</h2>
+  <p>കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക</p>
+  <button onclick="location.reload()">വീണ്ടും ശ്രമിക്കുക</button>
+</div>
+<iframe id="app" title="Theyyam Calendar"
+  src="https://script.google.com/macros/s/AKfycbwpEUMmvDmc2ECXqW40qYtqbPRIDzMSPcMP08PTWyi4XjNaARD9hsz54NX8dgjk8kmu/exec"
+  allow="geolocation; clipboard-read; clipboard-write; fullscreen"></iframe>
+<script>
+  const splash = document.getElementById('splash');
+  const hide = () => { splash.style.opacity = 0; setTimeout(() => splash.remove(), 500); };
+  document.getElementById('app').addEventListener('load', hide);
+  setTimeout(hide, 6000);
+  const offline = document.getElementById('offline');
+  const check = () => offline.style.display = navigator.onLine ? 'none' : 'flex';
+  addEventListener('online', check); addEventListener('offline', check); check();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
